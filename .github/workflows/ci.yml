@@ -1,0 +1,56 @@
+name: CI Toko Bahan Makanan
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Clone Repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Install HTMLHint
+      - name: Install HTMLHint
+        run: npm install -g htmlhint
+
+      # Install CSSLint
+      - name: Install CSSLint
+        run: npm install -g csslint
+
+      # Install JSHint
+      - name: Install JSHint
+        run: npm install -g jshint
+
+      # Check HTML
+      - name: Validate HTML
+        run: htmlhint index.html
+
+      # Check CSS
+      - name: Validate CSS
+        run: csslint css/style.css
+
+      # Check JavaScript
+      - name: Validate JavaScript
+        run: jshint js/script.js
+
+      # Success Message
+      - name: Build Success
+        run: echo "CI SUCCESS - Semua file valid!"
